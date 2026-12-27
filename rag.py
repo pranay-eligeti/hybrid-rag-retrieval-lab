@@ -1,4 +1,8 @@
-"""Small page-level RAG experiment. No third-party Python packages required."""
+"""Retrieval core: BM25, dense, reciprocal rank fusion and reranking.
+
+Runs with the standard library only (hashed lexical vectors, heuristic rerank).
+pipeline.py plugs in the learned MiniLM encoder and cross-encoder.
+"""
 from __future__ import annotations
 
 import argparse
@@ -16,6 +20,8 @@ DATA = Path(__file__).resolve().parent / "data"
 STOP = frozenset("a an the is are was were be been being to of in on at for by from and or it its my i me you your our we they their them this that these those with as if can could should would will do does did what which who when where why how any there before after".split())
 METHODS = ("bm25", "dense", "rrf", "reranked")
 PAGE_ID = re.compile(r"OPS-\d{2}")
+RRF_K = 8          # fixed in the first version, before any learned model was used
+RERANK_DEPTH = 10  # candidates passed from fusion to the reranker
 
 
 def tokens(text: str) -> list[str]:
@@ -104,7 +110,8 @@ def cosine(a: list[float], b: list[float]) -> float:
 
 
 class Retriever:
-    def __init__(self, pages: list[Page], embedding=None):
+    def __init__(self, pages: list[Page], embedding=None, reranker=None):
+        self.reranker = reranker
         self.pages = {p.page_id: p for p in pages}
         self.embedding = embedding if embedding is not None else HashedEmbedding()
         self.counts = {p.page_id: Counter(tokens(p.searchable)) for p in pages}
@@ -143,17 +150,21 @@ class Retriever:
         fusion = Counter()
         for ranking in (bm25, dense):
             for rank, pid in enumerate(ranking, 1):
-                fusion[pid] += 1 / (8 + rank)
+                fusion[pid] += 1 / (RRF_K + rank)
         rrf = self.ranked(fusion)
-        # Bounded, transparent feature reranker. No learned cross-encoder.
-        # Blend normalized RRF with IDF-weighted exact query coverage.
-        denominator = sum(self.idf.get(w, 0) for w in sorted(set(query))) or 1
-        candidates = rrf[:10]
-        rescored = {}
-        for pid in candidates:
-            coverage = sum(self.idf.get(w, 0) for w in sorted(set(query) & self.counts[pid].keys())) / denominator
-            rescored[pid] = 0.85 * fusion[pid] / fusion[rrf[0]] + 0.15 * coverage
-        reranked = self.ranked(rescored) + rrf[10:]
+        candidates = rrf[:RERANK_DEPTH]
+        if self.reranker is not None and candidates:
+            scores = self.reranker.score(question, [self.pages[pid].searchable for pid in candidates])
+            rescored = dict(zip(candidates, scores, strict=True))
+        else:
+            # Heuristic fallback (not a learned model): normalised RRF blended
+            # with IDF-weighted exact query-term coverage.
+            denominator = sum(self.idf.get(w, 0) for w in sorted(set(query))) or 1
+            rescored = {}
+            for pid in candidates:
+                coverage = sum(self.idf.get(w, 0) for w in sorted(set(query) & self.counts[pid].keys())) / denominator
+                rescored[pid] = 0.85 * fusion[pid] / fusion[rrf[0]] + 0.15 * coverage
+        reranked = self.ranked(rescored) + rrf[RERANK_DEPTH:]
         return dict(zip(METHODS, (bm25, dense, rrf, reranked), strict=True))
 
     def evidence(self, question: str, k: int = 3) -> list[Page]:
@@ -180,7 +191,8 @@ def cited_answer(question: str, pages: list[Page], model: str | None = None) -> 
         f"\nEvidence:\n{evidence}\nQuestion: {question}\nAnswer:"
     )
     answer = ollama_post("generate", {"model": model, "prompt": prompt, "stream": False,
-                                     "options": {"temperature": 0}}).get("response", "").strip()
+                                     "options": {"temperature": 0, "num_ctx": 4096, "num_predict": 500}}
+                        ).get("response", "").strip()
     cites = set(re.findall(r"\[([^\[\]]+)\]", answer))
     valid = {p.page_id for p in pages}
     if answer == "Insufficient evidence.":
@@ -214,7 +226,6 @@ def main() -> int:
     ask = commands.add_parser("ask", help="Retrieve evidence and produce a cited response")
     ask.add_argument("question")
     ask.add_argument("--top-k", type=int, default=3)
-    ask.add_argument("--answer-model", help="Optional local Ollama generation model")
     commands.add_parser("eval", help="Compare methods against frozen page-level gold labels")
     args = parser.parse_args()
     try:
@@ -230,7 +241,7 @@ def main() -> int:
                       f"{metric['recall@5']:7.3f} {metric['mrr']:7.3f}")
         else:
             pages = retriever.evidence(args.question, args.top_k)
-            print(cited_answer(args.question, pages, args.answer_model))
+            print(cited_answer(args.question, pages))
             print("Retrieved pages:")
             for p in pages:
                 print(f"  {p.page_id}: {p.title}")
