@@ -125,6 +125,14 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual([c["quote_verified"] for c in checked], [True, False, False])
         self.assertEqual(unknown, ["B"])
 
+    def test_quoting_only_the_title_is_not_evidence(self):
+        evidence = {"A": "Laser cutter ventilation rules: Turn on the extractor first."}
+        titles = {"A": "Laser cutter ventilation rules"}
+        checked, _ = check_citations(
+            [{"page_id": "A", "quote": "Laser cutter ventilation"},
+             {"page_id": "A", "quote": "ventilation rules: Turn on the extractor"}], evidence, titles)
+        self.assertEqual([c["quote_verified"] for c in checked], [False, True])
+
     def test_threshold_choice_and_policies(self):
         cut, accuracy = choose_threshold([(5.0, True), (3.0, True), (-9.0, False), (-11.0, False)])
         self.assertEqual((cut, accuracy), (-3.0, 1.0))

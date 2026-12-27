@@ -30,7 +30,9 @@ class IngestTests(unittest.TestCase):
         (self.dir / "skip.png").write_bytes(b"x")
         self.assertEqual([p.page_id for p in load_documents(self.dir)], ["a:p1", "b:p1"])
         for name, content in [("bad.pdf", b"not a pdf"), ("empty.txt", b"  "), ("latin.txt", b"\xff\xfe\xfa"),
-                              ("bad.json", b"{}"), ("image.png", b"x")]:
+                              ("bad.json", b"{}"), ("image.png", b"x"),
+                              ("number.json", b'[{"page_id":"a","title":"t","text":5}]'),
+                              ("deep.json", b"[" * 100_000)]:
             (self.dir / name).write_bytes(content)
             with self.subTest(name), self.assertRaises(ValueError):
                 load_document(self.dir / name)

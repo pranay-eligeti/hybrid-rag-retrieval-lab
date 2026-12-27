@@ -63,7 +63,9 @@ def load_document(path: Path) -> list[Page]:
     if suffix == ".json":
         try:
             pages = [Page(**row) for row in json.loads(path.read_text(encoding="utf-8"))]
-        except (json.JSONDecodeError, TypeError, UnicodeDecodeError) as exc:
+            if not all(isinstance(value, str) for p in pages for value in (p.page_id, p.title, p.text)):
+                raise TypeError("page fields must be strings")
+        except (json.JSONDecodeError, TypeError, UnicodeDecodeError, RecursionError) as exc:
             raise ValueError(f"{path.name}: expected a list of page_id/title/text objects") from exc
     else:
         if suffix == ".pdf":

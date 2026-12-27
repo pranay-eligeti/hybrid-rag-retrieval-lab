@@ -78,8 +78,9 @@ the best passage instead of generating an answer.
 
 **How an answer is scored.** A question counts as *refused* if nothing is returned: the model says
 the evidence does not support an answer, it cites a page that was not retrieved, or none of its
-quotes occurs word for word on the cited page. *Grounded* below means exactly that every cited page
-was retrieved and the quotes were found on those pages. It does not mean the sentence is logically
+quotes occurs word for word on the cited page (a quote of the page title alone does not count).
+*Grounded* below means exactly that every cited page was retrieved and at least one quote was found
+on its page; in the recorded run every quote was. It does not mean the sentence is logically
 entailed by the quote.
 
 **Refusal policies** (test sets; 30 answerable, 15 unanswerable):
@@ -110,7 +111,7 @@ these test results**, so the 0/30 and 13/15 figures are not an independent estim
   (it replied with *who* replaces it) and whether cryptocurrency is accepted (it inferred "No").
 
 Time per question was 8 s median, 17 s maximum, on a laptop with an RTX 3050 (4 GB) that was busy
-with other work; the model call itself had a 7.1 s median (about 320 prompt and 70 output tokens).
+with other work.
 
 ## Tests
 

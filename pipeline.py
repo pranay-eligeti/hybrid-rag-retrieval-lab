@@ -72,11 +72,13 @@ def _normalise(text: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", text.lower()))
 
 
-def check_citations(citations: list, evidence: dict[str, str]) -> tuple[list[dict], list[str]]:
+def check_citations(citations: list, evidence: dict[str, str],
+                    titles: dict[str, str] | None = None) -> tuple[list[dict], list[str]]:
     """Validate model citations against the retrieved pages.
 
     Returns (checked citations, IDs that were never retrieved). quote_verified
-    means the quote's words occur contiguously in that retrieved page.
+    means the quote's words occur contiguously in that retrieved page. Quoting
+    only the page title does not count.
     """
     checked, unknown = [], []
     for item in citations if isinstance(citations, list) else []:
@@ -88,7 +90,9 @@ def check_citations(citations: list, evidence: dict[str, str]) -> tuple[list[dic
             unknown.append(page_id)
             continue
         needle = _normalise(quote)
-        verified = len(needle.split()) >= 3 and f" {needle} " in f" {_normalise(evidence[page_id])} "
+        title = _normalise((titles or {}).get(page_id, ""))
+        verified = (len(needle.split()) >= 3 and f" {needle} " in f" {_normalise(evidence[page_id])} "
+                    and f" {needle} " not in f" {title} ")
         checked.append({"page_id": page_id, "quote": quote, "quote_verified": verified})
     return checked, unknown
 
@@ -152,7 +156,7 @@ class RagPipeline:
         if raw.get("supported") is not True or not str(raw.get("answer", "")).strip():
             return refuse("model_refusal")
         texts = {h.page_id: f"{h.title}: {h.text}" for h in hits}
-        citations, unknown = check_citations(raw.get("citations"), texts)
+        citations, unknown = check_citations(raw.get("citations"), texts, {h.page_id: h.title for h in hits})
         if unknown or not citations:
             return refuse("invalid_citation")
         if not any(c["quote_verified"] for c in citations):
