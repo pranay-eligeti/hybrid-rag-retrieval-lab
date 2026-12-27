@@ -1,105 +1,144 @@
-# 02 | Hybrid page-level RAG
+# Hybrid RAG with page-level citations
 
-A small, reproducible retrieval-augmented QA experiment over an **authored fictional** community makerspace operations handbook. The goal is to demonstrate retrieval evaluation and traceable answers, not to claim production-quality semantic search or real policy advice.
+Ask a question of a set of documents and get a short answer that names the page it came from,
+or an explicit "I could not find supporting evidence". Everything runs locally: BM25 and MiniLM
+retrieval, a cross-encoder reranker and `qwen3:4b` through Ollama.
 
-## Architecture
+**Use case:** a handbook or policy manual where an unsupported answer is worse than no answer.
 
 ```mermaid
 flowchart LR
-    D["18 authored pages (stable page IDs)"] --> B["BM25 index"]
-    D --> V["Dense vector index"]
+    D["PDF / MD / TXT / JSON"] --> C["Page-aware chunking"]
+    C --> B["BM25"]
+    C --> V["all-MiniLM-L6-v2"]
     Q["Question"] --> B
     Q --> V
     B --> F["Reciprocal rank fusion"]
     V --> F
-    F --> R["Top-10 feature rerank"]
-    R --> K["Top-k evidence pages"]
-    K --> E["Default: verbatim cited excerpt"]
-    K --> G["Optional: local Ollama generation"]
-    G --> C["Validate cited page IDs"]
-    J["30 frozen gold page judgments"] --> M["Recall@k and MRR"]
-    B --> M
-    V --> M
-    F --> M
-    R --> M
+    F --> R["Cross-encoder rerank of top 10"]
+    R -- "top 3 pages" --> L["qwen3:4b, JSON: supported, answer, citations with quotes"]
+    L -- "not supported" --> X["Refuse"]
+    L --> K{"Cited pages retrieved and a quote found on the page?"}
+    K -- no --> X
+    K -- yes --> A["Answer with page citations"]
 ```
 
-- **Corpus:** `data/pages.json` contains 18 short pages with IDs OPS-01 through OPS-18. Each page is a retrieval unit; no fake PDF pagination or external data. Three pages are distractors with no designated gold question.
-- **Judgments:** `data/gold.json` contains 30 unique, manually written questions, two per target page (15 distinct gold pages). Questions and labels were written before implementing or running retrieval. They include lexical queries and paraphrases. The set was not changed after seeing scores.
-- **Sparse:** BM25 with k1=1.2, b=0.75, corpus document frequencies, and English token filtering. Zero-score pages are omitted.
-- **Dense:** L2-normalized, signed 2,048-dimensional hashed word and within-word character n-gram features, with cosine similarity. Uses stable BLAKE2 hashes, not Python's randomized hash. This is an offline lexical feature baseline, **not a trained semantic embedding**. Optional Ollama replaces it with actual learned vectors.
-- **Fusion:** RRF sums 1/(8 + rank) for each positive-score list where a page appears. It avoids mixing incomparable BM25 and cosine scales.
-- **Reranking:** for the first 10 fused candidates, score = 0.85 * normalized RRF + 0.15 * IDF-weighted exact query-term coverage. The remaining order is preserved. This is an inspectable heuristic, not a cross-encoder.
-- **Answer:** default returns the highest-ranked page verbatim plus its page citation; retrieved IDs/titles are printed separately. Offline abstention occurs for an empty query or no exact term overlap. Optional generation uses the top-k pages in a prompt and rejects answers with missing or unknown bracketed page IDs (except the exact abstention response). Citation validation is not claim-level verification.
+## Setup
 
-## Setup and run (Windows PowerShell)
+Python 3.11. Models download from Hugging Face on first use (or point `RAG_EMBED_MODEL` and
+`RAG_RERANK_MODEL` at local copies). Generated answers need [Ollama](https://ollama.com) with
+`ollama pull qwen3:4b`; 4096 context tokens are requested.
 
-From this project directory, Python 3.14.6 was used. No packages, keys, servers, or network are needed for the default workflow. No requirements file is needed.
-
-```powershell
-python --version
-python -B rag.py ask "What do I do if the laser airflow indicator turns amber?"
-python -B rag.py eval
-python -B -m unittest discover -s tests -v
+```bash
+pip install -r requirements.txt
+python pipeline.py ask "What should I do if the laser airflow indicator turns amber?"
+python pipeline.py search "Where do I put borrowed equipment when I bring it back?"
+python pipeline.py ask "How should nylon be stored?" --docs path/to/your.pdf
+streamlit run app.py
 ```
 
-Optional: local Ollama integration (not required for offline setup). Install Ollama separately if needed; start its loopback service (e.g. `ollama serve` in another terminal if not running). Model pulls need internet and disk space; explicitly choose whether to download these models.
+No downloads at all: add `--backend offline` (or `RAG_APP_BACKEND=offline`). That mode uses
+**hashed lexical vectors, which are not semantic embeddings**, a heuristic reranker, and quotes
+the best passage instead of generating an answer.
 
-```powershell
-ollama pull nomic-embed-text
-python -B rag.py --embed-model nomic-embed-text eval
-python -B rag.py --embed-model nomic-embed-text ask "How do I store opened nylon filament?"
+## Data and splits
 
-ollama pull llama3.2:1b
-python -B rag.py --embed-model nomic-embed-text ask "How do I store opened nylon filament?" --answer-model llama3.2:1b
-```
+- Corpus: `data/pages.json`, 18 short pages from the handbook of a **fictional** makerspace.
+- `data/gold.json`: 30 questions with one gold page each, written for the first version and left unedited.
+- `data/unanswerable.json`: 15 questions the handbook does not answer (12 near-topic, 3 off-topic).
+- `data/dev_questions.json`: 24 separate questions (12 answerable, 12 not), used only to choose
+  the optional rerank-gate threshold. No model parameter or prompt was tuned: BM25 `k1=1.2, b=0.75` and RRF `k=8` date
+  from the first version (before any learned model), rerank depth is 10, top 3 pages go to the model.
 
-Uses stdlib HTTP to 127.0.0.1:11434 (/api/embed, /api/generate) only, with no proxy. No silent fallback: a connection/model/citation error exits nonzero. The backend reports its name. Model availability and output depend on the local Ollama installation.
+## Retrieval results
 
-## Actual offline evaluation (Python 3.14.6)
-
-Executed `python -B rag.py eval` on the 18 pages and all 30 frozen questions:
+`python evaluate.py retrieval` writes [results/retrieval.json](results/retrieval.json). 30 questions.
 
 | Method | Recall@1 | Recall@3 | Recall@5 | MRR |
 | --- | ---: | ---: | ---: | ---: |
-| BM25 | 0.733 (22/30) | 0.767 (23/30) | 0.800 (24/30) | 0.758 |
-| Dense hash baseline | 0.600 (18/30) | 0.800 (24/30) | 0.833 (25/30) | 0.721 |
-| RRF | 0.733 (22/30) | 0.800 (24/30) | 0.833 (25/30) | 0.786 |
-| RRF + feature rerank | 0.733 (22/30) | 0.800 (24/30) | 0.833 (25/30) | 0.786 |
+| BM25 | 0.733 | 0.767 | 0.800 | 0.758 |
+| Dense (MiniLM) | 0.900 | 1.000 | 1.000 | 0.944 |
+| Hybrid (RRF) | 0.800 | 0.867 | 0.933 | 0.852 |
+| **Hybrid + cross-encoder rerank** | **0.967** | **1.000** | **1.000** | **0.983** |
+| Lexical baseline: hashed dense | 0.600 | 0.800 | 0.833 | 0.721 |
+| Lexical baseline: hybrid + heuristic rerank | 0.733 | 0.800 | 0.833 | 0.786 |
 
-Recall@k = fraction of questions whose single gold page appears within the first k results. MRR = average reciprocal position of the gold page over the entire returned ranking; missing pages contribute zero. All four methods use identical pages and questions.
+- **Plain fusion was worse than dense alone.** Equal-weight RRF lets BM25's misses on paraphrased
+  questions pull good dense results down. The reranker recovers this. I did not reweight the
+  fusion after seeing the numbers.
+- One question is one 0.033 step, so the gap between dense and reranked (two questions at rank 1) is small.
+- Median per query, one torch thread on a busy laptop: BM25 0.24 ms, dense 65 ms, reranking 10
+  candidates 864 ms. The reranker is the expensive stage.
 
-Interpretation: RRF improves MRR by ~0.028 and R@3 by one question compared with BM25. The feature reranker did **not** improve these aggregate metrics. Dense alone loses top-1 accuracy. Six questions miss the gold page in the reranked top three. For example, "Where do I put equipment when I bring it back from a loan?" targets OPS-05 (tool lending) but the top three are OPS-07, OPS-17, OPS-09; lexical features miss the borrow/loan paraphrase. This is a tiny authored development benchmark, not an independent held-out evaluation; improvements may not generalize.
+## Grounding and refusal
 
-## Test and demo evidence
+`python evaluate.py answers` runs `qwen3:4b` on all three question files and writes
+[results/answers.json](results/answers.json) with every model output;
+`python evaluate.py summarise` recomputes the tables from it.
 
-Executed `python -B -m unittest discover -s tests -v`: **13 tests passed** (0.802 s in one captured run). Tests cover fixture integrity, tokenization, vector normalization/repeatability, BM25, deterministic ranking, fusion and reranking candidates, excerpts and citations, abstention, exact metric math, CLI, and optional transport/citation contracts with explicitly mocked responses. No real model was invoked. Ollama executable was found on the host, but its loopback port was not reachable; no model downloads or service startup were attempted.
+**How an answer is scored.** A question counts as *refused* if nothing is returned: the model says
+the evidence does not support an answer, it cites a page that was not retrieved, or none of its
+quotes occurs word for word on the cited page. *Grounded* below means exactly that every cited page
+was retrieved and the quotes were found on those pages. It does not mean the sentence is logically
+entailed by the quote.
 
-Captured demo output from the amber airflow question:
+**Refusal policies** (test sets; 30 answerable, 15 unanswerable):
 
-```text
-Embedding: hash-word-char (offline lexical baseline)
-Top retrieved excerpt (not generated): Before firing the laser, turn on the fume extractor and confirm that the airflow indicator is green. If the indicator changes to amber during a cut, press pause and notify the floor steward. The exhaust filter is changed by maintenance staff, not by machine users. [OPS-03]
-Retrieved pages:
-  OPS-03: Laser cutter ventilation
-  OPS-12: Dust collection maintenance
-  OPS-18: Training room computer accounts
+| Policy | Unanswerable refused | Answerable wrongly refused |
+| --- | ---: | ---: |
+| Cross-encoder score gate only | 12/15 | **23/30** |
+| **LLM + citation check (default)** | **13/15** | **0/30** |
+| Gate, then LLM + citation check | 15/15 | 23/30 |
+
+**The planned design did not work.** The plan was to refuse cheaply when the best cross-encoder
+score fell below a threshold calibrated on the dev split. On dev the cut (0.75) was perfect:
+12/12 and 12/12. On the test questions it refused 23 of 30 answerable ones. The dev questions were
+worded much closer to the pages (answerable scores from 2.0 to 8.1) than the original 30
+(-10.7 to 6.3), which overlap the unanswerable range, so no cut separates them. The gate is
+therefore off by default (`--min-rerank-score` enables it). **That default was chosen after seeing
+these test results**, so the 0/30 and 13/15 figures are not an independent estimate for it.
+
+**The 30 answers under the default policy:**
+
+- 30/30 answered; 30/30 cite the gold page and only the gold page; 30/30 quotes found verbatim.
+- 29/30 are correct when read against the page ([results/manual_review.json](results/manual_review.json),
+  reviewed by the AI assistant that built this, not an independent or human reviewer).
+- The wrong one shows the limit of citation checking. Asked "Will a design I left in Downloads still
+  be there tomorrow morning?", the model answered **"Yes"** and quoted the sentence saying Downloads
+  is cleared nightly. The citation was genuine and the answer was still wrong.
+- The two unanswerable questions that were answered: how often the exhaust filter is replaced
+  (it replied with *who* replaces it) and whether cryptocurrency is accepted (it inferred "No").
+
+Time per question was 8 s median, 17 s maximum, on a laptop with an RTX 3050 (4 GB) that was busy
+with other work; the model call itself had a 7.1 s median (about 320 prompt and 70 output tokens).
+
+## Tests
+
+```bash
+python -m pytest -q
 ```
 
-`python -B rag.py ask "zzunrelatedqq"` returned "No matching evidence found. Try a more specific question." with no retrieved pages.
+CI installs `requirements-ci.txt` (no torch) and uses fake encoder, reranker and LLM fixtures.
+Real-model tests run only when the model directories are set (`RAG_TEST_OLLAMA=1` adds the LLM one).
 
-## Cost, tradeoffs and limitations
+## Trade-offs and limitations
 
-- Offline: $0 API cost, CPU-only, no dependency installs. Optional local models have $0 external inference API cost but nonzero download, CPU/GPU, RAM, disk, electricity and latency costs; not benchmarked here. The generation model is optional because extractive mode is deterministic and cheap.
-- The in-memory index stores N x d vector coordinates and token counts; per-question exact cosine scan is O(Nd), ranking O(N log N). At 18 pages this is simple and inspectable. Python float/list memory is larger than packed float arrays. A large corpus would need persisted embeddings, batching, profiling, and possibly ANN or a vector database. Each CLI invocation rebuilds the index.
-- Hash collisions, shared substrings and stopword filtering cause false positives; the dense backend is not semantic understanding. Similarity and fusion scores are not calibrated probabilities. The no-overlap rule can reject valid paraphrases; unrelated queries sharing a word may still return a wrong page.
-- Single gold page per question and authored corpus omit multi-page answers, adversarial and overlapping judgments, long-document chunking, and real user query distribution. No answer-quality labels, automated factual entailment, citation completeness, or security benchmark. A page citation can point to a real page yet fail to support a claim.
-- Local LLM prompting is not a security boundary. Use trusted public/personal sample documents only; production would need instruction isolation, evaluation, access control, privacy review, and a separate held-out dataset. No production latency or cost claim is made.
+- **The corpus is tiny and authored.** 18 pages of one or two hundred characters, questions written
+  by the same AI-assisted process as the pages, one gold page each. High scores here show the
+  pipeline works; they do not predict quality on real manuals. With one chunk per page, chunking has
+  no effect on these numbers (it is covered by unit tests only).
+- Citation checking proves that a quoted sentence exists on a retrieved page, **not** that the answer
+  follows from it. There is no entailment check.
+- Refusal depends on the small LLM judging support. The optional score gate needs calibration on
+  questions that are worded like real ones; see above for what happens otherwise.
+- Retrieved text is placed in the prompt. The system prompt says to treat it as data, which is not a
+  security boundary against hostile documents.
+- PDF support is text extraction only: no OCR, tables or layout handling.
+- The index is rebuilt in memory on each start and searched exhaustively. A larger corpus needs
+  persisted vectors and an ANN index.
 
-## 30-second interview demo
+## Files
 
-1. Run the amber airflow `ask` command above: point to OPS-03 and open its text in `data/pages.json`.
-2. Run `eval`: show 30 prewritten gold judgments and the four baseline/fusion metric rows.
-3. Explain: RRF blends rankings without score calibration; heuristic reranking did not help. The real embedding/generation paths are optional local inference, while offline uses a clearly named lexical baseline. Next: test paraphrases with learned embeddings on independent relevance judgments.
-
-Files: `rag.py` (pipeline and CLI), `data/pages.json`, `data/gold.json`, `tests/test_rag.py`, and this README. Standalone; no shared code or employer data.
+`rag.py` (BM25, fusion, reranking, metrics; still runs alone with the standard library),
+`ingest.py`, `models.py`, `pipeline.py` (CLI and grounded answering), `llm.py` (Ollama client;
+writes metadata-only events to `runs/llm_events.jsonl`), `evaluate.py`, `app.py`.
