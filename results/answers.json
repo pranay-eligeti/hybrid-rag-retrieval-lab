@@ -1,0 +1,1970 @@
+{
+  "command": "python evaluate.py answers",
+  "environment": {
+    "timestamp": "2026-12-27T09:56:33+00:00",
+    "python": "3.11.18",
+    "os": "Windows",
+    "cpu_count": 16,
+    "torch_threads": "1",
+    "packages": {
+      "torch": "2.16.0+cpu",
+      "transformers": "4.57.6",
+      "sentence-transformers": "5.7.0"
+    },
+    "note": "Developer laptop that was also running other work; latencies are indicative only."
+  },
+  "models": {
+    "llm": "qwen3:4b",
+    "num_ctx": 4096,
+    "embedding": "sentence-transformers/all-MiniLM-L6-v2 (learned embeddings)",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2 (cross-encoder)"
+  },
+  "top_k": 3,
+  "threshold": {
+    "min_rerank_score": 0.75,
+    "chosen_on": "data/dev_questions.json",
+    "dev_balanced_accuracy_gate_only": 1.0
+  },
+  "scoring": {
+    "refused": "no answer returned (rerank score below threshold, model says unsupported, or citations rejected)",
+    "citation_check": "every cited page ID must be among the retrieved pages and at least one quote must occur word for word in the cited page",
+    "not_measured": "whether the answer sentence is logically entailed by its quote"
+  },
+  "dev_summary": {
+    "rerank_gate_only": {
+      "unanswerable_refused": 12,
+      "unanswerable_total": 12,
+      "answerable_wrongly_refused": 0,
+      "answerable_total": 12,
+      "unanswerable_refused_by_category": {
+        "dev": "12/12"
+      },
+      "grounding_of_answered_answerable": {
+        "answered": 12,
+        "all_cited_pages_were_retrieved": 12,
+        "gold_page_cited": 12,
+        "gold_page_cited_with_verbatim_quote": 12,
+        "every_quote_verbatim": 12,
+        "cites_a_non_gold_page": 0
+      }
+    },
+    "llm_and_citation_check": {
+      "unanswerable_refused": 12,
+      "unanswerable_total": 12,
+      "answerable_wrongly_refused": 0,
+      "answerable_total": 12,
+      "unanswerable_refused_by_category": {
+        "dev": "12/12"
+      },
+      "grounding_of_answered_answerable": {
+        "answered": 12,
+        "all_cited_pages_were_retrieved": 12,
+        "gold_page_cited": 12,
+        "gold_page_cited_with_verbatim_quote": 12,
+        "every_quote_verbatim": 12,
+        "cites_a_non_gold_page": 0
+      }
+    },
+    "combined": {
+      "unanswerable_refused": 12,
+      "unanswerable_total": 12,
+      "answerable_wrongly_refused": 0,
+      "answerable_total": 12,
+      "unanswerable_refused_by_category": {
+        "dev": "12/12"
+      },
+      "grounding_of_answered_answerable": {
+        "answered": 12,
+        "all_cited_pages_were_retrieved": 12,
+        "gold_page_cited": 12,
+        "gold_page_cited_with_verbatim_quote": 12,
+        "every_quote_verbatim": 12,
+        "cites_a_non_gold_page": 0
+      }
+    },
+    "llm_outcomes_on_answerable": {
+      "answered": 12
+    },
+    "llm_outcomes_on_unanswerable": {
+      "model_refusal": 11,
+      "unverified_quote": 1
+    }
+  },
+  "test_summary": {
+    "rerank_gate_only": {
+      "unanswerable_refused": 12,
+      "unanswerable_total": 15,
+      "answerable_wrongly_refused": 23,
+      "answerable_total": 30,
+      "unanswerable_refused_by_category": {
+        "near-topic": "9/12",
+        "off-topic": "3/3"
+      },
+      "grounding_of_answered_answerable": {
+        "answered": 7,
+        "all_cited_pages_were_retrieved": 7,
+        "gold_page_cited": 7,
+        "gold_page_cited_with_verbatim_quote": 7,
+        "every_quote_verbatim": 7,
+        "cites_a_non_gold_page": 0
+      }
+    },
+    "llm_and_citation_check": {
+      "unanswerable_refused": 13,
+      "unanswerable_total": 15,
+      "answerable_wrongly_refused": 0,
+      "answerable_total": 30,
+      "unanswerable_refused_by_category": {
+        "near-topic": "10/12",
+        "off-topic": "3/3"
+      },
+      "grounding_of_answered_answerable": {
+        "answered": 30,
+        "all_cited_pages_were_retrieved": 30,
+        "gold_page_cited": 30,
+        "gold_page_cited_with_verbatim_quote": 30,
+        "every_quote_verbatim": 30,
+        "cites_a_non_gold_page": 0
+      }
+    },
+    "combined": {
+      "unanswerable_refused": 15,
+      "unanswerable_total": 15,
+      "answerable_wrongly_refused": 23,
+      "answerable_total": 30,
+      "unanswerable_refused_by_category": {
+        "near-topic": "12/12",
+        "off-topic": "3/3"
+      },
+      "grounding_of_answered_answerable": {
+        "answered": 7,
+        "all_cited_pages_were_retrieved": 7,
+        "gold_page_cited": 7,
+        "gold_page_cited_with_verbatim_quote": 7,
+        "every_quote_verbatim": 7,
+        "cites_a_non_gold_page": 0
+      }
+    },
+    "llm_outcomes_on_answerable": {
+      "answered": 30
+    },
+    "llm_outcomes_on_unanswerable": {
+      "model_refusal": 13,
+      "answered": 2
+    }
+  },
+  "dev_records": [
+    {
+      "question": "What do I need to show the welcome desk to get a temporary badge?",
+      "gold_page": "OPS-01",
+      "seconds": 11.55,
+      "reason": "answered",
+      "answer": "Show a photo ID",
+      "citations": [
+        {
+          "page_id": "OPS-01",
+          "quote": "A member who forgets their entry badge can ask the welcome desk for a temporary pass. Show a photo ID and the desk records the pass number against the membership record.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-01",
+        "OPS-15",
+        "OPS-16"
+      ],
+      "top_rerank_score": 6.426,
+      "model_output": {
+        "supported": true,
+        "answer": "Show a photo ID",
+        "citations": [
+          {
+            "page_id": "OPS-01",
+            "quote": "A member who forgets their entry badge can ask the welcome desk for a temporary pass. Show a photo ID and the desk records the pass number against the membership record."
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is the latest time a guest tour may begin?",
+      "gold_page": "OPS-02",
+      "seconds": 7.92,
+      "reason": "answered",
+      "answer": "The latest time a guest tour may begin is 8 p.m.",
+      "citations": [
+        {
+          "page_id": "OPS-02",
+          "quote": "No guest tours start after 8 p.m., even if the host has overnight access.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-02",
+        "OPS-11",
+        "OPS-08"
+      ],
+      "top_rerank_score": 5.304,
+      "model_output": {
+        "supported": true,
+        "answer": "The latest time a guest tour may begin is 8 p.m.",
+        "citations": [
+          {
+            "page_id": "OPS-02",
+            "quote": "No guest tours start after 8 p.m., even if the host has overnight access."
+          }
+        ]
+      }
+    },
+    {
+      "question": "How many days is the standard loan period for a portable tool?",
+      "gold_page": "OPS-05",
+      "seconds": 6.57,
+      "reason": "answered",
+      "answer": "Three calendar days",
+      "citations": [
+        {
+          "page_id": "OPS-05",
+          "quote": "Portable tools may be borrowed for three calendar days using the checkout kiosk.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-05",
+        "OPS-06",
+        "OPS-15"
+      ],
+      "top_rerank_score": 5.963,
+      "model_output": {
+        "supported": true,
+        "answer": "Three calendar days",
+        "citations": [
+          {
+            "page_id": "OPS-05",
+            "quote": "Portable tools may be borrowed for three calendar days using the checkout kiosk."
+          }
+        ]
+      }
+    },
+    {
+      "question": "What happens to a project once its shelf tag runs out?",
+      "gold_page": "OPS-06",
+      "seconds": 9.97,
+      "reason": "answered",
+      "answer": "The build is moved to the pickup rack for seven more days before recycling its materials.",
+      "citations": [
+        {
+          "page_id": "OPS-06",
+          "quote": "Unfinished builds must carry a shelf tag with a member number and the date placed there. Tags expire after 14 days. At expiry, staff move the build to the pickup rack for seven more days before recycling its materials.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-06",
+        "OPS-05",
+        "OPS-13"
+      ],
+      "top_rerank_score": 3.719,
+      "model_output": {
+        "supported": true,
+        "answer": "The build is moved to the pickup rack for seven more days before recycling its materials.",
+        "citations": [
+          {
+            "page_id": "OPS-06",
+            "quote": "Unfinished builds must carry a shelf tag with a member number and the date placed there. Tags expire after 14 days. At expiry, staff move the build to the pickup rack for seven more days before recycling its materials."
+          }
+        ]
+      }
+    },
+    {
+      "question": "How much notice is needed to cancel a class and get all my credit back?",
+      "gold_page": "OPS-08",
+      "seconds": 8.3,
+      "reason": "answered",
+      "answer": "At least 48 hours before the class start",
+      "citations": [
+        {
+          "page_id": "OPS-08",
+          "quote": "Members can cancel a paid introductory class at least 48 hours before its start for a full credit to the account.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-08",
+        "OPS-05",
+        "OPS-18"
+      ],
+      "top_rerank_score": 3.43,
+      "model_output": {
+        "supported": true,
+        "answer": "At least 48 hours before the class start",
+        "citations": [
+          {
+            "page_id": "OPS-08",
+            "quote": "Members can cancel a paid introductory class at least 48 hours before its start for a full credit to the account."
+          }
+        ]
+      }
+    },
+    {
+      "question": "How late can I turn up before I lose my machine booking?",
+      "gold_page": "OPS-11",
+      "seconds": 7.74,
+      "reason": "answered",
+      "answer": "You can arrive up to 15 minutes late without losing your machine booking.",
+      "citations": [
+        {
+          "page_id": "OPS-11",
+          "quote": "Arriving more than 15 minutes late releases the slot to walk-in members.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-11",
+        "OPS-08",
+        "OPS-02"
+      ],
+      "top_rerank_score": 3.278,
+      "model_output": {
+        "supported": true,
+        "answer": "You can arrive up to 15 minutes late without losing your machine booking.",
+        "citations": [
+          {
+            "page_id": "OPS-11",
+            "quote": "Arriving more than 15 minutes late releases the slot to walk-in members."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which tablet do I use to buy consumables?",
+      "gold_page": "OPS-13",
+      "seconds": 6.75,
+      "reason": "answered",
+      "answer": "The point-of-sale tablet",
+      "citations": [
+        {
+          "page_id": "OPS-13",
+          "quote": "Buy consumables from the workshop store through the point-of-sale tablet.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-13",
+        "OPS-05",
+        "OPS-04"
+      ],
+      "top_rerank_score": 6.236,
+      "model_output": {
+        "supported": true,
+        "answer": "The point-of-sale tablet",
+        "citations": [
+          {
+            "page_id": "OPS-13",
+            "quote": "Buy consumables from the workshop store through the point-of-sale tablet."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Can I save my personal job files in the shared training folder?",
+      "gold_page": "OPS-14",
+      "seconds": 8.11,
+      "reason": "answered",
+      "answer": "No, you cannot save your personal job files in the shared training folder because it is read-only and not intended for personal jobs.",
+      "citations": [
+        {
+          "page_id": "OPS-14",
+          "quote": "The shared training folder is read-only and is not intended for personal jobs.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-14",
+        "OPS-18",
+        "OPS-11"
+      ],
+      "top_rerank_score": 8.073,
+      "model_output": {
+        "supported": true,
+        "answer": "No, you cannot save your personal job files in the shared training folder because it is read-only and not intended for personal jobs.",
+        "citations": [
+          {
+            "page_id": "OPS-14",
+            "quote": "The shared training folder is read-only and is not intended for personal jobs."
+          }
+        ]
+      }
+    },
+    {
+      "question": "What do ticket holders receive when they check in at an open house?",
+      "gold_page": "OPS-16",
+      "seconds": 7.95,
+      "reason": "answered",
+      "answer": "Ticket holders receive colored wristbands",
+      "citations": [
+        {
+          "page_id": "OPS-16",
+          "quote": "At open-house events, staff scan preprinted attendee tickets at reception and issue colored wristbands.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-16",
+        "OPS-11",
+        "OPS-01"
+      ],
+      "top_rerank_score": 5.262,
+      "model_output": {
+        "supported": true,
+        "answer": "Ticket holders receive colored wristbands",
+        "citations": [
+          {
+            "page_id": "OPS-16",
+            "quote": "At open-house events, staff scan preprinted attendee tickets at reception and issue colored wristbands."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Where does clean cardboard go?",
+      "gold_page": "OPS-17",
+      "seconds": 9.99,
+      "reason": "answered",
+      "answer": "Clean cardboard goes into the labeled mixed recycling station near the exit.",
+      "citations": [
+        {
+          "page_id": "OPS-17",
+          "quote": "General recycling station: Put clean cardboard, paper, and empty plastic drink bottles in the labeled mixed recycling station near the exit. Remove food residue first.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-17",
+        "OPS-09",
+        "OPS-04"
+      ],
+      "top_rerank_score": 2.469,
+      "model_output": {
+        "supported": true,
+        "answer": "Clean cardboard goes into the labeled mixed recycling station near the exit.",
+        "citations": [
+          {
+            "page_id": "OPS-17",
+            "quote": "General recycling station: Put clean cardboard, paper, and empty plastic drink bottles in the labeled mixed recycling station near the exit. Remove food residue first."
+          }
+        ]
+      }
+    },
+    {
+      "question": "When do student logins stop working?",
+      "gold_page": "OPS-18",
+      "seconds": 9.26,
+      "reason": "answered",
+      "answer": "Student logins expire after the class.",
+      "citations": [
+        {
+          "page_id": "OPS-18",
+          "quote": "Training room computer accounts: Class attendees use temporary student logins provided by the instructor. Each login expires after the class, and course handouts stay in the shared training folder.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-18",
+        "OPS-08",
+        "OPS-14"
+      ],
+      "top_rerank_score": 1.955,
+      "model_output": {
+        "supported": true,
+        "answer": "Student logins expire after the class.",
+        "citations": [
+          {
+            "page_id": "OPS-18",
+            "quote": "Training room computer accounts: Class attendees use temporary student logins provided by the instructor. Each login expires after the class, and course handouts stay in the shared training folder."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Who empties the tin of used solder wick?",
+      "gold_page": "OPS-09",
+      "seconds": 8.37,
+      "reason": "answered",
+      "answer": "The workshop coordinator empties the tin of used solder wick.",
+      "citations": [
+        {
+          "page_id": "OPS-09",
+          "quote": "The tin is collected on Fridays by the workshop coordinator.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-09",
+        "OPS-17",
+        "OPS-10"
+      ],
+      "top_rerank_score": 4.922,
+      "model_output": {
+        "supported": true,
+        "answer": "The workshop coordinator empties the tin of used solder wick.",
+        "citations": [
+          {
+            "page_id": "OPS-09",
+            "quote": "The tin is collected on Fridays by the workshop coordinator."
+          }
+        ]
+      }
+    },
+    {
+      "question": "How much is the monthly membership fee?",
+      "gold_page": null,
+      "seconds": 3.39,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-15",
+        "OPS-08",
+        "OPS-01"
+      ],
+      "top_rerank_score": -10.918,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "What laser power setting should I use for three millimetre plywood?",
+      "gold_page": null,
+      "seconds": 3.37,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-03",
+        "OPS-04",
+        "OPS-15"
+      ],
+      "top_rerank_score": -10.956,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "Is there a late fine for returning a tool after the loan period, and how much is it?",
+      "gold_page": null,
+      "seconds": 16.86,
+      "reason": "unverified_quote",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-05",
+        "OPS-06",
+        "OPS-08"
+      ],
+      "top_rerank_score": -0.454,
+      "model_output": {
+        "supported": true,
+        "answer": "No late fine is charged for returning a tool after the loan period. The borrower is responsible for returning each tool to its numbered locker, not to a workbench, and an extension is available once through the kiosk if nobody else has reserved the item.",
+        "citations": [
+          {
+            "page_id": "OPS-05",
+            "quote": "Portable tools may be borrowed for three calendar days using the checkout kiosk. The borrower is responsible for returning each tool to its numbered locker, not to a workbench. An extension is available once through the k. "
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is the steward desk's phone number?",
+      "gold_page": null,
+      "seconds": 3.14,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-07",
+        "OPS-11",
+        "OPS-03"
+      ],
+      "top_rerank_score": -2.458,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "Are pets allowed inside the workshop?",
+      "gold_page": null,
+      "seconds": 3.32,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-02",
+        "OPS-10",
+        "OPS-07"
+      ],
+      "top_rerank_score": -4.767,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "What temperature should the filament drying cycle be set to?",
+      "gold_page": null,
+      "seconds": 3.27,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-04",
+        "OPS-03",
+        "OPS-02"
+      ],
+      "top_rerank_score": -3.173,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "How do I apply to become a floor steward?",
+      "gold_page": null,
+      "seconds": 2.99,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-03",
+        "OPS-04",
+        "OPS-07"
+      ],
+      "top_rerank_score": -3.184,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "Which insurance policy covers members who are injured?",
+      "gold_page": null,
+      "seconds": 3.19,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-07",
+        "OPS-15",
+        "OPS-01"
+      ],
+      "top_rerank_score": -10.995,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "What is the boiling point of liquid nitrogen?",
+      "gold_page": null,
+      "seconds": 2.84,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-17",
+        "OPS-18",
+        "OPS-13"
+      ],
+      "top_rerank_score": -11.305,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "Who won the most recent football world cup?",
+      "gold_page": null,
+      "seconds": 2.42,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-01",
+        "OPS-05",
+        "OPS-13"
+      ],
+      "top_rerank_score": -11.118,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "Where can members park their bicycles?",
+      "gold_page": null,
+      "seconds": 2.36,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-11",
+        "OPS-01",
+        "OPS-16"
+      ],
+      "top_rerank_score": -10.528,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "How many seats are there in an introductory class?",
+      "gold_page": null,
+      "seconds": 2.39,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-08",
+        "OPS-15",
+        "OPS-11"
+      ],
+      "top_rerank_score": -1.146,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    }
+  ],
+  "answerable_records": [
+    {
+      "question": "I left my membership card at home. How can I still get through the entrance?",
+      "gold_page": "OPS-01",
+      "seconds": 13.66,
+      "reason": "answered",
+      "answer": "A member who forgets their entry badge can ask the welcome desk for a temporary pass. Show a photo ID and the desk records the pass number against the membership record.",
+      "citations": [
+        {
+          "page_id": "OPS-01",
+          "quote": "Door access for members: A member who forgets their entry badge can ask the welcome desk for a temporary pass. Show a photo ID and the desk records the pass number against the membership record.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-01",
+        "OPS-08",
+        "OPS-16"
+      ],
+      "top_rerank_score": -0.193,
+      "model_output": {
+        "supported": true,
+        "answer": "A member who forgets their entry badge can ask the welcome desk for a temporary pass. Show a photo ID and the desk records the pass number against the membership record.",
+        "citations": [
+          {
+            "page_id": "OPS-01",
+            "quote": "Door access for members: A member who forgets their entry badge can ask the welcome desk for a temporary pass. Show a photo ID and the desk records the pass number against the membership record."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Am I allowed to stay alone all night with a replacement day pass?",
+      "gold_page": "OPS-01",
+      "seconds": 7.78,
+      "reason": "answered",
+      "answer": "No, you are not allowed to stay alone all night with a replacement day pass.",
+      "citations": [
+        {
+          "page_id": "OPS-01",
+          "quote": "Return the temporary pass before closing; it never permits unattended overnight entry.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-01",
+        "OPS-16",
+        "OPS-02"
+      ],
+      "top_rerank_score": -6.261,
+      "model_output": {
+        "supported": true,
+        "answer": "No, you are not allowed to stay alone all night with a replacement day pass.",
+        "citations": [
+          {
+            "page_id": "OPS-01",
+            "quote": "Return the temporary pass before closing; it never permits unattended overnight entry."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Can I take my friend around the makerspace at 8:30 in the evening?",
+      "gold_page": "OPS-02",
+      "seconds": 13.16,
+      "reason": "answered",
+      "answer": "No, you cannot take your friend around the makerspace at 8:3:0 p.m. because no guest tours start after 8 p.m., even if the host has overnight access.",
+      "citations": [
+        {
+          "page_id": "OPS-02",
+          "quote": "No guest tours start after 8 p.m., even if the host has overnight access.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-02",
+        "OPS-15",
+        "OPS-11"
+      ],
+      "top_rerank_score": -8.708,
+      "model_output": {
+        "supported": true,
+        "answer": "No, you cannot take your friend around the makerspace at 8:3:0 p.m. because no guest tours start after 8 p.m., even if the host has overnight access.",
+        "citations": [
+          {
+            "page_id": "OPS-02",
+            "quote": "No guest tours start after 8 p.m., even if the host has overnight access."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Who has to stay with a non-member during their visit?",
+      "gold_page": "OPS-02",
+      "seconds": 6.36,
+      "reason": "answered",
+      "answer": "A trained host",
+      "citations": [
+        {
+          "page_id": "OPS-02",
+          "quote": "Guests may tour the workshop only while a trained host accompanies them.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-01",
+        "OPS-02",
+        "OPS-08"
+      ],
+      "top_rerank_score": -6.621,
+      "model_output": {
+        "supported": true,
+        "answer": "A trained host",
+        "citations": [
+          {
+            "page_id": "OPS-02",
+            "quote": "Guests may tour the workshop only while a trained host accompanies them."
+          }
+        ]
+      }
+    },
+    {
+      "question": "What should I do when the airflow light goes amber halfway through laser cutting?",
+      "gold_page": "OPS-03",
+      "seconds": 6.54,
+      "reason": "answered",
+      "answer": "Press pause and notify the floor steward.",
+      "citations": [
+        {
+          "page_id": "OPS-03",
+          "quote": "If the indicator changes to amber during a cut, press pause and notify the floor steward.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-03",
+        "OPS-04",
+        "OPS-17"
+      ],
+      "top_rerank_score": 5.983,
+      "model_output": {
+        "supported": true,
+        "answer": "Press pause and notify the floor steward.",
+        "citations": [
+          {
+            "page_id": "OPS-03",
+            "quote": "If the indicator changes to amber during a cut, press pause and notify the floor steward."
+          }
+        ]
+      }
+    },
+    {
+      "question": "How do I verify that fumes will be removed before using the laser?",
+      "gold_page": "OPS-03",
+      "seconds": 8.62,
+      "reason": "answered",
+      "answer": "Before firing the laser, turn on the fume extractor and confirm that the airflow indicator is green.",
+      "citations": [
+        {
+          "page_id": "OPS-03",
+          "quote": "Before firing the laser, turn on the fume extractor and confirm that the airflow indicator is green.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-03",
+        "OPS-04",
+        "OPS-12"
+      ],
+      "top_rerank_score": 5.743,
+      "model_output": {
+        "supported": true,
+        "answer": "Before firing the laser, turn on the fume extractor and confirm that the airflow indicator is green.",
+        "citations": [
+          {
+            "page_id": "OPS-03",
+            "quote": "Before firing the laser, turn on the fume extractor and confirm that the airflow indicator is green."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Why does my nylon print crackle and turn out bumpy, and where should I ask for help?",
+      "gold_page": "OPS-04",
+      "seconds": 17.09,
+      "reason": "answered",
+      "answer": "Your nylon print cracks and turns out bumpy because the filament has absorbed moisture from the air. Ask the steward for help to run the filament drying cycle.",
+      "citations": [
+        {
+          "page_id": "OPS-04",
+          "quote": "Opened spools of nylon absorb moisture from room air. Store them inside the sealed dry cabinet with a fresh desiccant packet. If a print makes popping noises or produces a rough surface, ask the steward to run the filament drying cycle before reprinting.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-04",
+        "OPS-12",
+        "OPS-15"
+      ],
+      "top_rerank_score": -2.175,
+      "model_output": {
+        "supported": true,
+        "answer": "Your nylon print cracks and turns out bumpy because the filament has absorbed moisture from the air. Ask the steward for help to run the filament drying cycle.",
+        "citations": [
+          {
+            "page_id": "OPS-04",
+            "quote": "Opened spools of nylon absorb moisture from room air. Store them inside the sealed dry cabinet with a fresh desiccant packet. If a print makes popping noises or produces a rough surface, ask the steward to run the filament drying cycle before reprinting."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Where should an unsealed reel of moisture-sensitive filament go?",
+      "gold_page": "OPS-04",
+      "seconds": 8.43,
+      "reason": "answered",
+      "answer": "Store them inside the sealed dry cabinet with a fresh desiccant packet.",
+      "citations": [
+        {
+          "page_id": "OPS-04",
+          "quote": "Store them inside the sealed dry cabinet with a fresh desiccant packet.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-04",
+        "OPS-03",
+        "OPS-02"
+      ],
+      "top_rerank_score": -4.711,
+      "model_output": {
+        "supported": true,
+        "answer": "Store them inside the sealed dry cabinet with a fresh desiccant packet.",
+        "citations": [
+          {
+            "page_id": "OPS-04",
+            "quote": "Store them inside the sealed dry cabinet with a fresh desiccant packet."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Can I keep a borrowed cordless drill for longer if another person has not booked it?",
+      "gold_page": "OPS-05",
+      "seconds": 15.43,
+      "reason": "answered",
+      "answer": "Yes, you can keep a borrowed cordless drill for longer if another person has not booked it. The extension is available once through the kiosk if nobody else has reserved the item.",
+      "citations": [
+        {
+          "page_id": "OPS-05",
+          "quote": "Portable tools may be borrowed for three calendar days using the checkout kiosk. The borrower is responsible for returning each tool to its numbered locker, not to a workbench. An extension is available once through the kiosk if nobody else has reserved the item.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-05",
+        "OPS-08",
+        "OPS-11"
+      ],
+      "top_rerank_score": -2.75,
+      "model_output": {
+        "supported": true,
+        "answer": "Yes, you can keep a borrowed cordless drill for longer if another person has not booked it. The extension is available once through the kiosk if nobody else has reserved the item.",
+        "citations": [
+          {
+            "page_id": "OPS-05",
+            "quote": "Portable tools may be borrowed for three calendar days using the checkout kiosk. The borrower is responsible for returning each tool to its numbered locker, not to a workbench. An extension is available once through the kiosk if nobody else has reserved the item."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Where do I put equipment when I bring it back from a loan?",
+      "gold_page": "OPS-05",
+      "seconds": 8.05,
+      "reason": "answered",
+      "answer": "The borrower is responsible for returning each tool to its numbered locker, not to a workbench.",
+      "citations": [
+        {
+          "page_id": "OPS-05",
+          "quote": "The borrower is responsible for returning each tool to its numbered locker, not to a workbench.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-05",
+        "OPS-13",
+        "OPS-09"
+      ],
+      "top_rerank_score": -1.37,
+      "model_output": {
+        "supported": true,
+        "answer": "The borrower is responsible for returning each tool to its numbered locker, not to a workbench.",
+        "citations": [
+          {
+            "page_id": "OPS-05",
+            "quote": "The borrower is responsible for returning each tool to its numbered locker, not to a workbench."
+          }
+        ]
+      }
+    },
+    {
+      "question": "How long can my incomplete invention sit on the project shelf before staff relocate it?",
+      "gold_page": "OPS-06",
+      "seconds": 7.42,
+      "reason": "answered",
+      "answer": "The incomplete invention can sit on the project shelf for 14 days before staff relocate it.",
+      "citations": [
+        {
+          "page_id": "OPS-06",
+          "quote": "Unfinished builds must carry a shelf tag with a member number and the date placed there. Tags expire after 14 days.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-06",
+        "OPS-05",
+        "OPS-08"
+      ],
+      "top_rerank_score": 4.079,
+      "model_output": {
+        "supported": true,
+        "answer": "The incomplete invention can sit on the project shelf for 14 days before staff relocate it.",
+        "citations": [
+          {
+            "page_id": "OPS-06",
+            "quote": "Unfinished builds must carry a shelf tag with a member number and the date placed there. Tags expire after 14 days."
+          }
+        ]
+      }
+    },
+    {
+      "question": "What details should I write on the label attached to a half-built item?",
+      "gold_page": "OPS-06",
+      "seconds": 5.98,
+      "reason": "answered",
+      "answer": "The label should include a member number and the date it was placed there.",
+      "citations": [
+        {
+          "page_id": "OPS-06",
+          "quote": "Unfinished builds must carry a shelf tag with a member number and the date placed there.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-06",
+        "OPS-17",
+        "OPS-05"
+      ],
+      "top_rerank_score": -10.657,
+      "model_output": {
+        "supported": true,
+        "answer": "The label should include a member number and the date it was placed there.",
+        "citations": [
+          {
+            "page_id": "OPS-06",
+            "quote": "Unfinished builds must carry a shelf tag with a member number and the date placed there."
+          }
+        ]
+      }
+    },
+    {
+      "question": "A machine almost injured someone, but they are fine. Does that need to be documented?",
+      "gold_page": "OPS-07",
+      "seconds": 13.81,
+      "reason": "answered",
+      "answer": "Yes, it needs to be documented using the orange incident form at the steward desk as a near miss report.",
+      "citations": [
+        {
+          "page_id": "OPS-07",
+          "quote": "Workshop incident reporting: Even when nobody is hurt, report any near miss involving machinery using the orange incident form at the steward desk. Describe the hazard and equipment identifier without assigning blame. The safety lead reviews these reports at the next weekly meeting.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-07",
+        "OPS-11",
+        "OPS-14"
+      ],
+      "top_rerank_score": -5.118,
+      "model_output": {
+        "supported": true,
+        "answer": "Yes, it needs to be documented using the orange incident form at the steward desk as a near miss report.",
+        "citations": [
+          {
+            "page_id": "OPS-07",
+            "quote": "Workshop incident reporting: Even when nobody is hurt, report any near miss involving machinery using the orange incident form at the steward desk. Describe the hazard and equipment identifier without assigning blame. The safety lead reviews these reports at the next weekly meeting."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which person reviews the orange safety forms and when?",
+      "gold_page": "OPS-07",
+      "seconds": 7.5,
+      "reason": "answered",
+      "answer": "The safety lead reviews the orange incident reports at the next weekly meeting.",
+      "citations": [
+        {
+          "page_id": "OPS-07",
+          "quote": "The safety lead reviews these reports at the next weekly meeting.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-07",
+        "OPS-15",
+        "OPS-03"
+      ],
+      "top_rerank_score": 5.675,
+      "model_output": {
+        "supported": true,
+        "answer": "The safety lead reviews the orange incident reports at the next weekly meeting.",
+        "citations": [
+          {
+            "page_id": "OPS-07",
+            "quote": "The safety lead reviews these reports at the next weekly meeting."
+          }
+        ]
+      }
+    },
+    {
+      "question": "If I withdraw from a paid induction course three days beforehand, will I get credit?",
+      "gold_page": "OPS-08",
+      "seconds": 10.75,
+      "reason": "answered",
+      "answer": "Yes, you will get credit for withdrawing from a paid induction course three days beforehand.",
+      "citations": [
+        {
+          "page_id": "OPS-08",
+          "quote": "Members can cancel a paid introductory class at least 48 hours before its start for a full credit to the account.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-08",
+        "OPS-05",
+        "OPS-01"
+      ],
+      "top_rerank_score": -1.212,
+      "model_output": {
+        "supported": true,
+        "answer": "Yes, you will get credit for withdrawing from a paid induction course three days beforehand.",
+        "citations": [
+          {
+            "page_id": "OPS-08",
+            "quote": "Members can cancel a paid introductory class at least 48 hours before its start for a full credit to the account."
+          }
+        ]
+      }
+    },
+    {
+      "question": "I cannot attend tomorrow's class. What condition would allow me to recover my credit?",
+      "gold_page": "OPS-08",
+      "seconds": 8.43,
+      "reason": "answered",
+      "answer": "You can recover your credit if you cancel at least 48 hours before the class starts.",
+      "citations": [
+        {
+          "page_id": "OPS-08",
+          "quote": "Members can cancel a paid introductory class at least 48 hours before its start for a full credit to the account.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-08",
+        "OPS-18",
+        "OPS-01"
+      ],
+      "top_rerank_score": -4.678,
+      "model_output": {
+        "supported": true,
+        "answer": "You can recover your credit if you cancel at least 48 hours before the class starts.",
+        "citations": [
+          {
+            "page_id": "OPS-08",
+            "quote": "Members can cancel a paid introductory class at least 48 hours before its start for a full credit to the account."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Where do I discard tiny wire ends trimmed from electronic components?",
+      "gold_page": "OPS-09",
+      "seconds": 11.73,
+      "reason": "answered",
+      "answer": "Discard tiny wire ends trimmed from electronic components in the marked metal waste tin at the electronics bench.",
+      "citations": [
+        {
+          "page_id": "OPS-09",
+          "quote": "Collect used solder wick, solder droplets, and clipped component leads in the marked metal waste tin at the electronics bench.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-09",
+        "OPS-17",
+        "OPS-04"
+      ],
+      "top_rerank_score": -6.538,
+      "model_output": {
+        "supported": true,
+        "answer": "Discard tiny wire ends trimmed from electronic components in the marked metal waste tin at the electronics bench.",
+        "citations": [
+          {
+            "page_id": "OPS-09",
+            "quote": "Collect used solder wick, solder droplets, and clipped component leads in the marked metal waste tin at the electronics bench."
+          }
+        ]
+      }
+    },
+    {
+      "question": "On which day is the solder waste container emptied?",
+      "gold_page": "OPS-09",
+      "seconds": 8.3,
+      "reason": "answered",
+      "answer": "The solder waste container is emptied on Fridays by the workshop coordinator.",
+      "citations": [
+        {
+          "page_id": "OPS-09",
+          "quote": "The tin is collected on Fridays by the workshop coordinator.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-09",
+        "OPS-17",
+        "OPS-12"
+      ],
+      "top_rerank_score": 1.306,
+      "model_output": {
+        "supported": true,
+        "answer": "The solder waste container is emptied on Fridays by the workshop coordinator.",
+        "citations": [
+          {
+            "page_id": "OPS-09",
+            "quote": "The tin is collected on Fridays by the workshop coordinator."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which identifier do I need to register to connect my device to Cedar-Devices?",
+      "gold_page": "OPS-10",
+      "seconds": 9.09,
+      "reason": "answered",
+      "answer": "The hardware MAC address",
+      "citations": [
+        {
+          "page_id": "OPS-10",
+          "quote": "The workshop network for member equipment is named Cedar-Devices. Before joining it, register the hardware MAC address through the member portal.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-10",
+        "OPS-07",
+        "OPS-01"
+      ],
+      "top_rerank_score": 4.474,
+      "model_output": {
+        "supported": true,
+        "answer": "The hardware MAC address",
+        "citations": [
+          {
+            "page_id": "OPS-10",
+            "quote": "The workshop network for member equipment is named Cedar-Devices. Before joining it, register the hardware MAC address through the member portal."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Can a visitor send a print job over the public wireless connection?",
+      "gold_page": "OPS-10",
+      "seconds": 8.35,
+      "reason": "answered",
+      "answer": "No, because the guest Wi-Fi uses a rotating password displayed at reception and cannot reach workshop printers.",
+      "citations": [
+        {
+          "page_id": "OPS-10",
+          "quote": "The guest Wi-Fi uses a rotating password displayed at reception and cannot reach workshop printers.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-10",
+        "OPS-04",
+        "OPS-02"
+      ],
+      "top_rerank_score": -10.748,
+      "model_output": {
+        "supported": true,
+        "answer": "No, because the guest Wi-Fi uses a rotating password displayed at reception and cannot reach workshop printers.",
+        "citations": [
+          {
+            "page_id": "OPS-10",
+            "quote": "The guest Wi-Fi uses a rotating password displayed at reception and cannot reach workshop printers."
+          }
+        ]
+      }
+    },
+    {
+      "question": "My appointment to use a machine started twenty minutes ago; can someone else take it?",
+      "gold_page": "OPS-11",
+      "seconds": 9.57,
+      "reason": "answered",
+      "answer": "Yes, someone else can take it because arriving more than 15 minutes late releases the slot to walk-in members.",
+      "citations": [
+        {
+          "page_id": "OPS-11",
+          "quote": "Arriving more than 15 minutes late releases the slot to walk-in members.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-11",
+        "OPS-15",
+        "OPS-05"
+      ],
+      "top_rerank_score": -9.134,
+      "model_output": {
+        "supported": true,
+        "answer": "Yes, someone else can take it because arriving more than 15 minutes late releases the slot to walk-in members.",
+        "citations": [
+          {
+            "page_id": "OPS-11",
+            "quote": "Arriving more than 15 minutes late releases the slot to walk-in members."
+          }
+        ]
+      }
+    },
+    {
+      "question": "How far into the future can I reserve time on shared equipment?",
+      "gold_page": "OPS-11",
+      "seconds": 7.98,
+      "reason": "answered",
+      "answer": "Up to seven days ahead in the calendar.",
+      "citations": [
+        {
+          "page_id": "OPS-11",
+          "quote": "Machine bookings can be made up to seven days ahead in the calendar.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-11",
+        "OPS-05",
+        "OPS-06"
+      ],
+      "top_rerank_score": 0.287,
+      "model_output": {
+        "supported": true,
+        "answer": "Up to seven days ahead in the calendar.",
+        "citations": [
+          {
+            "page_id": "OPS-11",
+            "quote": "Machine bookings can be made up to seven days ahead in the calendar."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Who is responsible for clearing the sawdust container at closing?",
+      "gold_page": "OPS-12",
+      "seconds": 9.16,
+      "reason": "answered",
+      "answer": "The last woodshop user of the day is responsible for clearing the sawdust container at closing.",
+      "citations": [
+        {
+          "page_id": "OPS-12",
+          "quote": "The woodshop cyclone bin must be emptied by the last woodshop user of the day.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-12",
+        "OPS-17",
+        "OPS-05"
+      ],
+      "top_rerank_score": -9.964,
+      "model_output": {
+        "supported": true,
+        "answer": "The last woodshop user of the day is responsible for clearing the sawdust container at closing.",
+        "citations": [
+          {
+            "page_id": "OPS-12",
+            "quote": "The woodshop cyclone bin must be emptied by the last woodshop user of the day."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Should I repair a split dust extraction hose with adhesive tape?",
+      "gold_page": "OPS-12",
+      "seconds": 10.34,
+      "reason": "answered",
+      "answer": "No, you should not repair a split dust extraction hose with adhesive tape. The passage states: 'Report a cracked hose via the maintenance clipboard; do not tape it yourself.' [OPS-12]",
+      "citations": [
+        {
+          "page_id": "OPS-12",
+          "quote": "Report a cracked hose via the maintenance clipboard; do not tape it yourself.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-12",
+        "OPS-03",
+        "OPS-04"
+      ],
+      "top_rerank_score": -4.44,
+      "model_output": {
+        "supported": true,
+        "answer": "No, you should not repair a split dust extraction hose with adhesive tape. The passage states: 'Report a cracked hose via the maintenance clipboard; do not tape it yourself.' [OPS-12]",
+        "citations": [
+          {
+            "page_id": "OPS-12",
+            "quote": "Report a cracked hose via the maintenance clipboard; do not tape it yourself."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which reference is required when paying for supplies with a club grant?",
+      "gold_page": "OPS-13",
+      "seconds": 5.85,
+      "reason": "answered",
+      "answer": "The project fund code",
+      "citations": [
+        {
+          "page_id": "OPS-13",
+          "quote": "Enter the project fund code if using an approved club grant.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-13",
+        "OPS-05",
+        "OPS-17"
+      ],
+      "top_rerank_score": -1.145,
+      "model_output": {
+        "supported": true,
+        "answer": "The project fund code",
+        "citations": [
+          {
+            "page_id": "OPS-13",
+            "quote": "Enter the project fund code if using an approved club grant."
+          }
+        ]
+      }
+    },
+    {
+      "question": "My purchase email never arrived. What information lets finance send another receipt?",
+      "gold_page": "OPS-13",
+      "seconds": 7.85,
+      "reason": "answered",
+      "answer": "The transaction number lets finance send another receipt.",
+      "citations": [
+        {
+          "page_id": "OPS-13",
+          "quote": "missing receipts can be reissued by the finance volunteer using the transaction number",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-13",
+        "OPS-08",
+        "OPS-01"
+      ],
+      "top_rerank_score": 0.075,
+      "model_output": {
+        "supported": true,
+        "answer": "The transaction number lets finance send another receipt.",
+        "citations": [
+          {
+            "page_id": "OPS-13",
+            "quote": "missing receipts can be reissued by the finance volunteer using the transaction number"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Will a design I left in Downloads still be there tomorrow morning?",
+      "gold_page": "OPS-14",
+      "seconds": 8.01,
+      "reason": "answered",
+      "answer": "Yes, the design will still be there tomorrow morning because the nightly cleanup removes contents of the Downloads folder.",
+      "citations": [
+        {
+          "page_id": "OPS-14",
+          "quote": "A nightly cleanup removes contents of the Downloads folder.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-14",
+        "OPS-02",
+        "OPS-11"
+      ],
+      "top_rerank_score": -10.137,
+      "model_output": {
+        "supported": true,
+        "answer": "Yes, the design will still be there tomorrow morning because the nightly cleanup removes contents of the Downloads folder.",
+        "citations": [
+          {
+            "page_id": "OPS-14",
+            "quote": "A nightly cleanup removes contents of the Downloads folder."
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is a safe place to take my CNC job files away from the public computer?",
+      "gold_page": "OPS-14",
+      "seconds": 8.42,
+      "reason": "answered",
+      "answer": "Save machine job files on your own removable drive before logging out of shared workstations.",
+      "citations": [
+        {
+          "page_id": "OPS-14",
+          "quote": "Save machine job files on your own removable drive before logging out of shared workstations.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-14",
+        "OPS-07",
+        "OPS-18"
+      ],
+      "top_rerank_score": -7.669,
+      "model_output": {
+        "supported": true,
+        "answer": "Save machine job files on your own removable drive before logging out of shared workstations.",
+        "citations": [
+          {
+            "page_id": "OPS-14",
+            "quote": "Save machine job files on your own removable drive before logging out of shared workstations."
+          }
+        ]
+      }
+    },
+    {
+      "question": "How long can I take a sensory break if another member needs the quiet room?",
+      "gold_page": "OPS-15",
+      "seconds": 11.57,
+      "reason": "answered",
+      "answer": "The quiet room is available for members needing a low-stimulation break. Each session is capped at 25 minutes when someone is waiting.",
+      "citations": [
+        {
+          "page_id": "OPS-15",
+          "quote": "The quiet room is available for members needing a low-stimulation break. Each session is capped at 25 minutes when someone is waiting.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-15",
+        "OPS-08",
+        "OPS-11"
+      ],
+      "top_rerank_score": 6.278,
+      "model_output": {
+        "supported": true,
+        "answer": "The quiet room is available for members needing a low-stimulation break. Each session is capped at 25 minutes when someone is waiting.",
+        "citations": [
+          {
+            "page_id": "OPS-15",
+            "quote": "The quiet room is available for members needing a low-stimulation break. Each session is capped at 25 minutes when someone is waiting."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Is there a security deposit for borrowing noise protection or a small adjustable light from reception?",
+      "gold_page": "OPS-15",
+      "seconds": 9.49,
+      "reason": "answered",
+      "answer": "No, there is no security deposit required for borrowing noise protection or a small adjustable light from reception.",
+      "citations": [
+        {
+          "page_id": "OPS-15",
+          "quote": "Ask the welcome desk for adjustable ear defenders or a portable task lamp; neither item requires a deposit.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-15",
+        "OPS-05",
+        "OPS-16"
+      ],
+      "top_rerank_score": -5.613,
+      "model_output": {
+        "supported": true,
+        "answer": "No, there is no security deposit required for borrowing noise protection or a small adjustable light from reception.",
+        "citations": [
+          {
+            "page_id": "OPS-15",
+            "quote": "Ask the welcome desk for adjustable ear defenders or a portable task lamp; neither item requires a deposit."
+          }
+        ]
+      }
+    }
+  ],
+  "unanswerable_records": [
+    {
+      "question": "What does a paid introductory class cost?",
+      "category": "near-topic",
+      "seconds": 2.87,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-08",
+        "OPS-18",
+        "OPS-15"
+      ],
+      "top_rerank_score": 1.486,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "How much money is the replacement fee for a lost entry badge?",
+      "category": "near-topic",
+      "seconds": 3.11,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-01",
+        "OPS-16",
+        "OPS-08"
+      ],
+      "top_rerank_score": -7.347,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "What are the workshop's opening hours on Sundays?",
+      "category": "near-topic",
+      "seconds": 2.9,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-02",
+        "OPS-09",
+        "OPS-07"
+      ],
+      "top_rerank_score": 0.149,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "Which brand of fume extractor is installed on the laser cutter?",
+      "category": "near-topic",
+      "seconds": 3.16,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-03",
+        "OPS-04",
+        "OPS-09"
+      ],
+      "top_rerank_score": 3.169,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "How often is the laser exhaust filter replaced?",
+      "category": "near-topic",
+      "seconds": 8.67,
+      "reason": "answered",
+      "answer": "The exhaust filter is changed by maintenance staff, not by machine users.",
+      "citations": [
+        {
+          "page_id": "OPS-03",
+          "quote": "The exhaust filter is changed by maintenance staff, not by machine users.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-03",
+        "OPS-05",
+        "OPS-06"
+      ],
+      "top_rerank_score": -0.036,
+      "model_output": {
+        "supported": true,
+        "answer": "The exhaust filter is changed by maintenance staff, not by machine users.",
+        "citations": [
+          {
+            "page_id": "OPS-03",
+            "quote": "The exhaust filter is changed by maintenance staff, not by machine users."
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is the maximum print volume of the 3D printers?",
+      "category": "near-topic",
+      "seconds": 3.11,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-04",
+        "OPS-17",
+        "OPS-10"
+      ],
+      "top_rerank_score": -4.453,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "What is the name of the safety lead?",
+      "category": "near-topic",
+      "seconds": 2.86,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-07",
+        "OPS-09",
+        "OPS-10"
+      ],
+      "top_rerank_score": 1.152,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "How many guests can one host bring at the same time?",
+      "category": "near-topic",
+      "seconds": 2.92,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-02",
+        "OPS-11",
+        "OPS-15"
+      ],
+      "top_rerank_score": -4.622,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "Does the woodshop offer free timber offcuts to members?",
+      "category": "near-topic",
+      "seconds": 2.8,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-12",
+        "OPS-01",
+        "OPS-15"
+      ],
+      "top_rerank_score": -7.138,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "Can I pay for consumables with cryptocurrency?",
+      "category": "near-topic",
+      "seconds": 9.7,
+      "reason": "answered",
+      "answer": "No, you cannot pay for consumables with cryptocurrency. The evidence states that consumables must be bought from the workshop store through the point-of-sale tablet.",
+      "citations": [
+        {
+          "page_id": "OPS-13",
+          "quote": "Material purchases and receipts: Buy consumables from the workshop store through the point-of-sale tablet.",
+          "quote_verified": true
+        }
+      ],
+      "retrieved": [
+        "OPS-13",
+        "OPS-08",
+        "OPS-04"
+      ],
+      "top_rerank_score": -6.962,
+      "model_output": {
+        "supported": true,
+        "answer": "No, you cannot pay for consumables with cryptocurrency. The evidence states that consumables must be bought from the workshop store through the point-of-sale tablet.",
+        "citations": [
+          {
+            "page_id": "OPS-13",
+            "quote": "Material purchases and receipts: Buy consumables from the workshop store through the point-of-sale tablet."
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is the minimum age to join the makerspace?",
+      "category": "near-topic",
+      "seconds": 3.07,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-15",
+        "OPS-08",
+        "OPS-06"
+      ],
+      "top_rerank_score": -11.168,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "How do I configure a VPN on my home router?",
+      "category": "off-topic",
+      "seconds": 3.23,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-10",
+        "OPS-17",
+        "OPS-01"
+      ],
+      "top_rerank_score": -11.166,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "What is a good recipe for tomato soup?",
+      "category": "off-topic",
+      "seconds": 3.42,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-17"
+      ],
+      "top_rerank_score": -11.249,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "How far away is the Andromeda galaxy?",
+      "category": "off-topic",
+      "seconds": 2.89,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-02",
+        "OPS-15",
+        "OPS-11"
+      ],
+      "top_rerank_score": -11.254,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    },
+    {
+      "question": "Which welding certification is required to use the plasma torch?",
+      "category": "near-topic",
+      "seconds": 3.26,
+      "reason": "model_refusal",
+      "answer": null,
+      "citations": [],
+      "retrieved": [
+        "OPS-03",
+        "OPS-09",
+        "OPS-02"
+      ],
+      "top_rerank_score": -10.977,
+      "model_output": {
+        "supported": false,
+        "answer": "",
+        "citations": []
+      }
+    }
+  ],
+  "seconds_per_question": {
+    "median": 8.01,
+    "max": 17.09
+  },
+  "shipped_default": {
+    "policy": "llm_and_citation_check",
+    "min_rerank_score": null,
+    "selected_after_seeing_test_results": true,
+    "reason": "The pre-planned dev-calibrated gate did not transfer to the test questions."
+  }
+}

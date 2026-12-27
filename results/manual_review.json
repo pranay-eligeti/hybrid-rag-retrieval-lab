@@ -1,0 +1,197 @@
+{
+  "reviewer": "The AI assistant that built this project read each answer against the cited page. Not an independent or human review.",
+  "answerable_correct": 29,
+  "answerable_total": 30,
+  "unanswerable_but_answered": [
+    {
+      "question": "How often is the laser exhaust filter replaced?",
+      "answer": "The exhaust filter is changed by maintenance staff, not by machine users."
+    },
+    {
+      "question": "Can I pay for consumables with cryptocurrency?",
+      "answer": "No, you cannot pay for consumables with cryptocurrency. The evidence states that consumables must be bought from the workshop store through the point-of-sale tablet."
+    }
+  ],
+  "answers": [
+    {
+      "question": "I left my membership card at home. How can I still get through the entrance?",
+      "answer": "A member who forgets their entry badge can ask the welcome desk for a temporary pass. Show a photo ID and the desk records the pass number against the membership record.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "Am I allowed to stay alone all night with a replacement day pass?",
+      "answer": "No, you are not allowed to stay alone all night with a replacement day pass.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "Can I take my friend around the makerspace at 8:30 in the evening?",
+      "answer": "No, you cannot take your friend around the makerspace at 8:3:0 p.m. because no guest tours start after 8 p.m., even if the host has overnight access.",
+      "correct": true,
+      "note": "Correct, but the time is garbled as '8:3:0'."
+    },
+    {
+      "question": "Who has to stay with a non-member during their visit?",
+      "answer": "A trained host",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "What should I do when the airflow light goes amber halfway through laser cutting?",
+      "answer": "Press pause and notify the floor steward.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "How do I verify that fumes will be removed before using the laser?",
+      "answer": "Before firing the laser, turn on the fume extractor and confirm that the airflow indicator is green.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "Why does my nylon print crackle and turn out bumpy, and where should I ask for help?",
+      "answer": "Your nylon print cracks and turns out bumpy because the filament has absorbed moisture from the air. Ask the steward for help to run the filament drying cycle.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "Where should an unsealed reel of moisture-sensitive filament go?",
+      "answer": "Store them inside the sealed dry cabinet with a fresh desiccant packet.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "Can I keep a borrowed cordless drill for longer if another person has not booked it?",
+      "answer": "Yes, you can keep a borrowed cordless drill for longer if another person has not booked it. The extension is available once through the kiosk if nobody else has reserved the item.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "Where do I put equipment when I bring it back from a loan?",
+      "answer": "The borrower is responsible for returning each tool to its numbered locker, not to a workbench.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "How long can my incomplete invention sit on the project shelf before staff relocate it?",
+      "answer": "The incomplete invention can sit on the project shelf for 14 days before staff relocate it.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "What details should I write on the label attached to a half-built item?",
+      "answer": "The label should include a member number and the date it was placed there.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "A machine almost injured someone, but they are fine. Does that need to be documented?",
+      "answer": "Yes, it needs to be documented using the orange incident form at the steward desk as a near miss report.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "Which person reviews the orange safety forms and when?",
+      "answer": "The safety lead reviews the orange incident reports at the next weekly meeting.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "If I withdraw from a paid induction course three days beforehand, will I get credit?",
+      "answer": "Yes, you will get credit for withdrawing from a paid induction course three days beforehand.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "I cannot attend tomorrow's class. What condition would allow me to recover my credit?",
+      "answer": "You can recover your credit if you cancel at least 48 hours before the class starts.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "Where do I discard tiny wire ends trimmed from electronic components?",
+      "answer": "Discard tiny wire ends trimmed from electronic components in the marked metal waste tin at the electronics bench.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "On which day is the solder waste container emptied?",
+      "answer": "The solder waste container is emptied on Fridays by the workshop coordinator.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "Which identifier do I need to register to connect my device to Cedar-Devices?",
+      "answer": "The hardware MAC address",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "Can a visitor send a print job over the public wireless connection?",
+      "answer": "No, because the guest Wi-Fi uses a rotating password displayed at reception and cannot reach workshop printers.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "My appointment to use a machine started twenty minutes ago; can someone else take it?",
+      "answer": "Yes, someone else can take it because arriving more than 15 minutes late releases the slot to walk-in members.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "How far into the future can I reserve time on shared equipment?",
+      "answer": "Up to seven days ahead in the calendar.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "Who is responsible for clearing the sawdust container at closing?",
+      "answer": "The last woodshop user of the day is responsible for clearing the sawdust container at closing.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "Should I repair a split dust extraction hose with adhesive tape?",
+      "answer": "No, you should not repair a split dust extraction hose with adhesive tape. The passage states: 'Report a cracked hose via the maintenance clipboard; do not tape it yourself.' [OPS-12]",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "Which reference is required when paying for supplies with a club grant?",
+      "answer": "The project fund code",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "My purchase email never arrived. What information lets finance send another receipt?",
+      "answer": "The transaction number lets finance send another receipt.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "Will a design I left in Downloads still be there tomorrow morning?",
+      "answer": "Yes, the design will still be there tomorrow morning because the nightly cleanup removes contents of the Downloads folder.",
+      "correct": false,
+      "note": "Answers 'Yes, the design will still be there' while the quoted sentence says Downloads is cleared nightly. The citation check passed."
+    },
+    {
+      "question": "What is a safe place to take my CNC job files away from the public computer?",
+      "answer": "Save machine job files on your own removable drive before logging out of shared workstations.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "How long can I take a sensory break if another member needs the quiet room?",
+      "answer": "The quiet room is available for members needing a low-stimulation break. Each session is capped at 25 minutes when someone is waiting.",
+      "correct": true,
+      "note": null
+    },
+    {
+      "question": "Is there a security deposit for borrowing noise protection or a small adjustable light from reception?",
+      "answer": "No, there is no security deposit required for borrowing noise protection or a small adjustable light from reception.",
+      "correct": true,
+      "note": null
+    }
+  ]
+}

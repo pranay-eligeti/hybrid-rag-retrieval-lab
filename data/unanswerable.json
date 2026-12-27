@@ -1,0 +1,17 @@
+[
+  {"question":"What does a paid introductory class cost?","category":"near-topic"},
+  {"question":"How much money is the replacement fee for a lost entry badge?","category":"near-topic"},
+  {"question":"What are the workshop's opening hours on Sundays?","category":"near-topic"},
+  {"question":"Which brand of fume extractor is installed on the laser cutter?","category":"near-topic"},
+  {"question":"How often is the laser exhaust filter replaced?","category":"near-topic"},
+  {"question":"What is the maximum print volume of the 3D printers?","category":"near-topic"},
+  {"question":"What is the name of the safety lead?","category":"near-topic"},
+  {"question":"How many guests can one host bring at the same time?","category":"near-topic"},
+  {"question":"Does the woodshop offer free timber offcuts to members?","category":"near-topic"},
+  {"question":"Can I pay for consumables with cryptocurrency?","category":"near-topic"},
+  {"question":"What is the minimum age to join the makerspace?","category":"near-topic"},
+  {"question":"How do I configure a VPN on my home router?","category":"off-topic"},
+  {"question":"What is a good recipe for tomato soup?","category":"off-topic"},
+  {"question":"How far away is the Andromeda galaxy?","category":"off-topic"},
+  {"question":"Which welding certification is required to use the plasma torch?","category":"near-topic"}
+]
