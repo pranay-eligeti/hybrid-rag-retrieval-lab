@@ -102,11 +102,13 @@ these test results**, so the 0/30 and 13/15 figures are not an independent estim
 **The 30 answers under the default policy:**
 
 - 30/30 answered; 30/30 cite the gold page and only the gold page; 30/30 quotes found verbatim.
-- 29/30 are correct when read against the page ([results/manual_review.json](results/manual_review.json),
-  reviewed by the AI assistant that built this, not an independent or human reviewer).
-- The wrong one shows the limit of citation checking. Asked "Will a design I left in Downloads still
-  be there tomorrow morning?", the model answered **"Yes"** and quoted the sentence saying Downloads
-  is cleared nightly. The citation was genuine and the answer was still wrong.
+- 28/30 are correct when read against the page ([results/manual_review.json](results/manual_review.json),
+  reviewed by the AI assistant that built this and re-checked by a second AI pass, not by a human).
+- The two wrong ones show the limit of citation checking: each cites a real sentence from the right
+  page. Asked "Will a design I left in Downloads still be there tomorrow morning?", the model
+  answered **"Yes"** and quoted the sentence saying Downloads is cleared nightly. Asked how to recover
+  credit for **tomorrow's** class, it gave the rule for cancelling more than 48 hours ahead instead of
+  the waiting-list rule that applies inside that window.
 - The two unanswerable questions that were answered: how often the exhaust filter is replaced
   (it replied with *who* replaces it) and whether cryptocurrency is accepted (it inferred "No").
 

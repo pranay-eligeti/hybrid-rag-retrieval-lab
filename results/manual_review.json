@@ -1,6 +1,6 @@
 {
-  "reviewer": "The AI assistant that built this project read each answer against the cited page. Not an independent or human review.",
-  "answerable_correct": 29,
+  "reviewer": "The AI assistant that built this project read each answer against the cited page. A later pass by a second AI assistant changed one verdict (the question about tomorrow's class). Not a human review.",
+  "answerable_correct": 28,
   "answerable_total": 30,
   "unanswerable_but_answered": [
     {
@@ -106,8 +106,8 @@
     {
       "question": "I cannot attend tomorrow's class. What condition would allow me to recover my credit?",
       "answer": "You can recover your credit if you cancel at least 48 hours before the class starts.",
-      "correct": true,
-      "note": null
+      "correct": false,
+      "note": "A class tomorrow is inside the 48-hour window, where the page says credit needs someone from the waiting list to fill the seat. The answer gives the outside-window rule. The citation check passed."
     },
     {
       "question": "Where do I discard tiny wire ends trimmed from electronic components?",
